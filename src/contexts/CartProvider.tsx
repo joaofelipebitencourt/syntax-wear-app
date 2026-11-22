@@ -90,7 +90,3 @@ export const CartProvider = ({ children }: CartProviderProps) => {
   );
 };
 
-// - adicionar um produto ao carrinho
-// - remover um produto do carrinho
-// - incrementar a quantidade de um produto
-// - decrementar a quantidade de um produto

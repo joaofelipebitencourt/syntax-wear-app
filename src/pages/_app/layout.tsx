@@ -1,18 +1,21 @@
 import { Outlet, createFileRoute } from "@tanstack/react-router";
 import { Header } from "../../components/Header";
 import { Footer } from "../../components/Footer";
+import { CartProvider } from "../../contexts/CartProvider";
 
 export const Route = createFileRoute("/_app")({
   component: AppLayout,
 });
 function AppLayout() {
   return (
-    <div>
-      <Header />
+    <CartProvider>
+      <div>
+        <Header />
 
-      <Outlet />
+        <Outlet />
 
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </CartProvider>
   );
 }

@@ -4,6 +4,11 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/_app/products/')({
   component: RouteComponent,
+  head: () => ({
+    meta: [
+      { title: 'Produtos - SyntaxWear' }
+    ]
+  })
 })
 
 function RouteComponent() {

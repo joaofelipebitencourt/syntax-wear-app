@@ -1,8 +1,36 @@
-const menus = [
-  { title: "Masculino", items: ["Casual", "Esporte", "Moderno", "Futurista"] },
-  { title: "Feminino", items: ["Casual", "Esporte", "Moderno", "Futurista"] },
-  { title: "Outlet", items: ["Masculino", "Feminino"] },
-  { title: "Sobre", items: ["Quem Somos", "Missão"] },
+import { Link } from "@tanstack/react-router";
+
+interface MenuItem {
+  label: string;
+  href: string;
+}
+
+interface Menu {
+  title: string;
+  items: MenuItem[];
+}
+
+const styleItems: MenuItem[] = ["Casual", "Esporte", "Moderno", "Futurista"].map(
+  (label) => ({ label, href: `/products/category/${label.toLowerCase()}` }),
+);
+
+const menus: Menu[] = [
+  { title: "Masculino", items: styleItems },
+  { title: "Feminino", items: styleItems },
+  {
+    title: "Outlet",
+    items: [
+      { label: "Masculino", href: "/products/category/masculino" },
+      { label: "Feminino", href: "/products/category/feminino" },
+    ],
+  },
+  {
+    title: "Sobre",
+    items: [
+      { label: "Quem Somos", href: "/about" },
+      { label: "Missão", href: "/about" },
+    ],
+  },
 ];
 
 export const MenuItems = () => {
@@ -15,13 +43,13 @@ export const MenuItems = () => {
               <p className="font-normal text-surface-alt text-xl">{title}</p>
             </li>
             {items.map((item) => (
-              <li key={item}>
-                <a
+              <li key={item.label}>
+                <Link
+                  to={item.href}
                   className="font-medium hover:text-[#cccccc] transition-colors text-xl"
-                  href="#"
                 >
-                  {item}
-                </a>
+                  {item.label}
+                </Link>
               </li>
             ))}
           </ul>

@@ -1,6 +1,6 @@
 import { ProductList } from '@/components/ProductList';
 import { products } from '@/mocks/products';
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/_app/products/')({
   component: RouteComponent,
@@ -13,7 +13,16 @@ function RouteComponent() {
 
       <h2 className="text-center mb-10 p-4">Conforto expecional para suas aventuras do dia-a-dia</h2>
 
-      <ProductList products={products} />
+     {
+             products.length === 0 ? (
+               <>
+                 <p className="text-center">Nenhum produto encontrado para esta categoria.</p>
+                 <Link to="/products" className="text-accent hover:text-accent-hover underline">Voltar para produtos</Link>
+               </>
+             ) : (
+               <ProductList products={products} />
+             )
+           }
     </div>
   );
 }

@@ -6,9 +6,12 @@ import galeriaTenisBrancoPeto from "@/assets/images/galeria-tenis-branco-e-preto
 import galeriaTenisCinza from "@/assets/images/galeria-tenis-cinza.jpg";
 import { Overlay } from "../Overlay";
 import { Button } from "../Button";
+import { useRouter } from "@tanstack/react-router";
 
 // Componente principal da galeria
 export const Gallery = () => {
+  const router = useRouter();
+
   return (
     <section className="container mb-10">
       <div className="grid gap-2.5 lg:gap-7.5 grid-cols-[1fr_1fr] grid-rows-[repeat(5,auto)] [grid-template-areas:'highlight_highlight'_'sneaker-white_sneaker-white'_'model_sneaker-color'_'model_sneaker-silver'_'sneaker-purple_sneaker-purple'] lg:grid-cols-[repeat(4,1fr)] lg:grid-rows-[repeat(3,300px)] lg:[grid-template-areas:'highlight_highlight_sneaker-purple_sneaker-purple'_'highlight_highlight_model_sneaker-color'_'sneaker-white_sneaker-white_model_sneaker-silver']">
@@ -25,8 +28,28 @@ export const Gallery = () => {
             subtitle="Estilo urbano com atitude"
             className="inset-0 justify-center"
           >
-            <Button variant="secondary">Feminino</Button>
-            <Button variant="secondary">Masculino</Button>
+            <Button
+              variant="secondary"
+              onClick={() =>
+                router.navigate({
+                  to: "/products/category/$category",
+                  params: { category: "feminino" },
+                })
+              }
+            >
+              Feminino
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() =>
+                router.navigate({
+                  to: "/products/category/$category",
+                  params: { category: "masculino" },
+                })
+              }
+            >
+              Masculino
+            </Button>
           </Overlay>
         </div>
 
